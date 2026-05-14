@@ -100,9 +100,10 @@ export const VerifyPayment = () => {
     drawRow(
       "Method",
       payment.channel === "mobile_money"
-        ? "Mobile Money"
-        : (payment.channel ?? "-"),
+      ? "Mobile Money"
+      : (payment.channel ?? "-"),
     );
+    drawRow("Phone Numner", payment.metadata?.phoneNumber ?? "-");
     drawRow("Date", formatDate(payment.transaction_date));
 
     rowY += 14;
@@ -193,6 +194,11 @@ export const VerifyPayment = () => {
               <div className="flex justify-between">
                 <p className="text-gray-500">Method:</p>
                 <p className="font-semibold">{payment.channel}</p>
+              </div>
+
+              <div className="flex justify-between">
+                <p className="text-gray-500">Phone Number:</p>
+                <p className="font-semibold">{payment.metadata?.phoneNumber}</p>
               </div>
 
               <div className="flex justify-between">
