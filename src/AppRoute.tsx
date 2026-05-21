@@ -9,6 +9,7 @@ import { Delivered } from "./features/Dashboard/pages/Delivered";
 import { Location } from "./features/Dashboard/pages/Location";
 import OrderHistory from "./features/History/OrdersHistory";
 import { NotFound } from "./components/NotFound";
+import { Failed } from "./features/Dashboard/pages/Failed";
 
 export const routes = createBrowserRouter([
   {
@@ -42,6 +43,10 @@ export const routes = createBrowserRouter([
   {
     path: "/admin/delivered",
     element: <Delivered />,
+  },
+  {
+    path: "/admin/failed",
+    element: <Failed />,
   },
   {
     path: "/admin/location",

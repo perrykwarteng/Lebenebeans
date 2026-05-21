@@ -2,6 +2,7 @@ import { LuLayoutDashboard } from "react-icons/lu";
 import { FiShoppingCart } from "react-icons/fi";
 import { TbTruckDelivery } from "react-icons/tb";
 import { MdOutlineAddLocationAlt } from "react-icons/md";
+import { TbBasketCancel } from "react-icons/tb";
 
 export const MainMenu = [
   {
@@ -21,6 +22,12 @@ export const MainMenu = [
     name: "Delivered",
     path: "/admin/delivered",
     icon: <TbTruckDelivery />,
+  },
+  {
+    id: 4,
+    name: "Failed",
+    path: "/admin/failed",
+    icon: <TbBasketCancel />,
   },
 ];
 

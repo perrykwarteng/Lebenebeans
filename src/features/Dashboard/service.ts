@@ -80,3 +80,9 @@ export const getStatCard = async (
 
   return res.data;
 };
+
+//Failed
+export const getFailedOrders = async () => {
+  const res = await api.get(`/api/orders/failedOrders`);
+  return res.data.data;
+};
