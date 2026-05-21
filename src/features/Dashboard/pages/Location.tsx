@@ -15,7 +15,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { InputField } from "../../../components/ui/Input";
 import { Button } from "../../../components/ui/Button";
-import { FullPageLoader } from "../../../components/ui/fullPageLoader";
+import TableRowSkeleton from "../components/TableSkeleton";
 
 const PAGE_SIZE = 10;
 
@@ -139,13 +139,18 @@ export const Location = () => {
     <>
       <DashboardLayout>
         <div>
-          <h1 className="text-[25px] text-secondary font-medium">
-            Delivery Location
-          </h1>
-          <p className="text-gray-400 -mt-1">List of all Locations</p>
-          <p className="text-gray-400 -mt-1">
-            Locations Added: {data?.length ?? 0}
-          </p>
+          <div className="flex items-center gap-x-10">
+            <div className="space-y-1">
+              <h1 className="text-2xl font-semibold text-secondary">
+                Delivery Location
+              </h1>
+              <div className="flex items-center gap-x-2">
+                <p className="text-secondary font-medium">
+                  {data?.length ?? 0} Locations available
+                </p>
+              </div>
+            </div>
+          </div>
 
           <div className="my-5 bg-white p-3 rounded-lg flex flex-col md:flex-row md:items-center gap-3 md:gap-5">
             <div className="w-full md:w-3/5 flex items-center border border-secondary rounded-lg relative">
@@ -181,7 +186,7 @@ export const Location = () => {
 
               <tbody>
                 {isLoading ? (
-                  <FullPageLoader />
+                  <TableRowSkeleton />
                 ) : displayData?.length > 0 ? (
                   displayData.map((loc: LocationType) => (
                     <tr

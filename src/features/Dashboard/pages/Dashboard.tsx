@@ -11,6 +11,7 @@ import "react-date-range/dist/theme/default.css";
 import { DateRange, type RangeKeyDict, type Range } from "react-date-range";
 import { useState, useEffect, useRef, useMemo } from "react";
 import type { statCardType } from "../type";
+import SeletonLoader from "../components/skeletonLoader";
 
 export const Dashboard = () => {
   const [showPicker, setShowPicker] = useState(false);
@@ -140,19 +141,21 @@ export const Dashboard = () => {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-4 my-6">
-        {dashboardStats.map((stat) => (
-          <StatCard
-            key={stat.id}
-            title={isLoading ? "Loading..." : stat.title}
-            subtitle={isLoading ? "" : stat.subtitle}
-            value={isLoading ? "..." : stat.value}
-            icon={isLoading ? null : stat.icon}
-            bgColor={stat.id === 1 ? "bg-primary" : "bg-white"}
-            iconColor={stat.id === 1 ? "text-primary" : "text-secondary"}
-            textColor={stat.id === 1 ? "text-white" : "text-secondary"}
-            subTextColor={stat.id === 1 ? "text-white" : "text-secondary"}
-          />
-        ))}
+        {isLoading
+          ? Array.from({ length: 3 }).map((_, i) => <SeletonLoader key={i} />)
+          : dashboardStats.map((stat) => (
+              <StatCard
+                key={stat.id}
+                title={stat.title}
+                subtitle={stat.subtitle}
+                value={stat.value}
+                icon={stat.icon}
+                bgColor={stat.id === 1 ? "bg-primary" : "bg-white"}
+                iconColor={stat.id === 1 ? "text-primary" : "text-secondary"}
+                textColor={stat.id === 1 ? "text-white" : "text-secondary"}
+                subTextColor={stat.id === 1 ? "text-white" : "text-secondary"}
+              />
+            ))}
       </div>
     </DashboardLayout>
   );
