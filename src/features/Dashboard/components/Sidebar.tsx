@@ -68,17 +68,19 @@ export const Sidebar = () => {
               {MainMenu.map((item) => {
                 const isActive = location.pathname === item.path;
                 return (
-                  <li
-                    key={item.id}
-                    className={`flex items-center gap-x-1.5 p-2 rounded-lg cursor-pointer ${
-                      isActive
-                        ? "bg-secondary text-white"
-                        : "text-secondary hover:bg-bg1"
-                    }`}
-                  >
-                    <span className="text-[18px]">{item.icon}</span>
-                    <Link to={item.path}>{item.name}</Link>
-                  </li>
+                  <Link to={item.path}>
+                    <li
+                      key={item.id}
+                      className={`flex items-center gap-x-1.5 p-2 rounded-lg cursor-pointer ${
+                        isActive
+                          ? "bg-secondary text-white"
+                          : "text-secondary hover:bg-bg1"
+                      }`}
+                    >
+                      <span className="text-[18px]">{item.icon}</span>
+                      {item.name}
+                    </li>
+                  </Link>
                 );
               })}
             </ul>

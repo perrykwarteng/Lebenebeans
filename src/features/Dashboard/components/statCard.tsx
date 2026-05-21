@@ -20,7 +20,7 @@ export const StatCard = ({
   subTextColor = "text-gray-800",
 }: StatCardProps) => {
   return (
-    <div className={`p-5 rounded-xl shadow-md ${bgColor}`}>
+    <div className={`p-5 rounded-xl border-2 border-gray-200 ${bgColor}`}>
       <div className="flex items-center gap-x-4">
         {icon && (
           <div
