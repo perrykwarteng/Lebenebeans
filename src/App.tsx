@@ -8,6 +8,9 @@ import { useQuery } from "@tanstack/react-query";
 import { getPromotion } from "./features/Cart/services";
 import { formatDate } from "./utils/formatDateTime";
 import { HeroMenu } from "./components/Hero";
+import { Modal } from "./components/ui/modal";
+import PromoImg from "./assets/images/promo.png";
+import NoPromoImg from "./assets/images/nopromo.png";
 
 function App() {
   const [getParams] = useSearchParams();
@@ -41,13 +44,13 @@ function App() {
       setPromoError("");
       setIsPromo(true);
 
-      setTimeout(() => setIsPromo(false), 5000);
+      setTimeout(() => setIsPromo(false), 4000);
     } else if (data.status === 400) {
       setIsPromo(true);
       clearPromo();
       setPromoError(data.data.message);
 
-      setTimeout(() => setIsPromo(false), 5000);
+      setTimeout(() => setIsPromo(false), 4000);
     } else {
       setPromoError("");
       setIsPromo(false);
@@ -61,59 +64,81 @@ function App() {
   return (
     <>
       <MainLayout>
-        {isPromo && (
-          <div className="absolute top-5 left-0 right-0 w-full bg-white border border-gray-200 shadow-2xl rounded-2xl z-40 p-4">
-            {promo && data?.status === 200 && (
-              <div className="flex flex-col gap-4">
-                <h3 className="text-base md:text-lg font-semibold text-green-600">
-                  You’ve successfully applied for the promo
-                </h3>
-
-                <div className="flex flex-col md:flex-row md:items-center gap-3 md:gap-x-6">
-                  <p className="text-secondary font-medium">
-                    Promotion:
-                    {promo.isActive ? (
-                      <span className="ml-1 text-sm text-green-600">
-                        Active
-                      </span>
-                    ) : (
-                      <span className="ml-1 text-sm text-red-600">
-                        Inactive
-                      </span>
-                    )}
-                  </p>
-                </div>
-
-                <div className="flex flex-col md:flex-row md:items-center gap-3 md:gap-x-6">
-                  <p className="text-secondary font-medium">
-                    Start:
-                    <span className="text-sm ml-1 wrap-break-words">
-                      {formatDate(promo.startAt)}
-                    </span>
-                  </p>
-
-                  <p className="text-secondary font-medium">
-                    End:
-                    <span className="text-sm ml-1 wrap-break-words">
-                      {formatDate(promo.expiresAt)}
-                    </span>
-                  </p>
-                </div>
-              </div>
-            )}
-
-            {promoError && (
-              <h3 className="text-lg font-semibold text-red-500">
-                {promoError}
-              </h3>
-            )}
-          </div>
-        )}
-
         <HeroMenu />
         <OpeningHours />
         <Banner />
       </MainLayout>
+
+      <Modal
+        isOpen={isPromo}
+        onClose={() => setIsPromo(false)}
+        title={
+          promoError
+            ? "Promotion Unavailable"
+            : "Promotion Activated Successfully"
+        }
+      >
+        <div className="w-full px-4 py-6">
+          {promo && data?.status === 200 && (
+            <div className="flex flex-col items-center text-center gap-5">
+              <div className="flex justify-center">
+                <img
+                  src={PromoImg}
+                  alt="Promotion"
+                  className="w-28 md:w-40 drop-shadow-lg"
+                />
+              </div>
+
+              <div className="space-y-2">
+                <h3 className="text-2xl md:text-4xl font-bold text-green-600">
+                  Congratulations
+                </h3>
+
+                <p className="text-gray-600 text-sm md:text-base max-w-md">
+                  Your promotion has been activated successfully. Enjoy the
+                  benefits and start exploring now.
+                </p>
+              </div>
+
+              <div className="flex items-center justify-center">
+                <div className="p-4 text-center">
+                  <p className="text-sm text-gray-500">Start Date</p>
+                  <p className="font-semibold text-secondary mt-1 wrap-break-word">
+                    {formatDate(promo.startAt)}
+                  </p>
+                </div>
+
+                <div className="p-4 text-center">
+                  <p className="text-sm text-gray-500">Expiry Date</p>
+                  <p className="font-semibold text-secondary mt-1 wrap-break-word">
+                    {formatDate(promo.expiresAt)}
+                  </p>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {promoError && (
+            <div className="flex flex-col items-center justify-center text-center gap-5 py-4">
+              <img
+                src={NoPromoImg}
+                alt="No Promotion"
+                className="w-28 md:w-40 opacity-90"
+              />
+
+              <div className="space-y-2">
+                <h3 className="text-xl md:text-2xl font-bold text-red-500">
+                  Oops
+                </h3>
+
+                <p className="text-gray-600 max-w-sm text-sm md:text-base">
+                  {promoError}
+                </p>
+              </div>
+            </div>
+          )}
+        </div>
+      </Modal>
     </>
   );
 }
