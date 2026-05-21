@@ -263,34 +263,49 @@ export const CartPage = () => {
                   onChange={(e) => setNumber(e.target.value)}
                 />
               </div>
-              <div className="my-1.5">
-                <p className="mb-1 text-secondary md:text-[16px]">
-                  Delivery Type
-                </p>
-                <div className="flex flex-col  gap-y-2 md:flex-row md:items-center md:gap-x-2 md:gap-y-0">
-                  <InputField
-                    type="radio"
-                    name="deliveryType"
-                    label="Dispatch Rider"
-                    value="Dispatch Rider"
-                    checked={deliveryType === "Dispatch Rider"}
-                    onChange={(e) => setDeliveryType(e.target.value)}
-                  />
+              <div className="mb-1.5">
+                <p className="mb-1 text-secondary">Delivery Method</p>
 
-                  <InputField
-                    type="radio"
-                    name="deliveryType"
-                    label="Pick Up"
-                    value="Pick Up"
-                    checked={deliveryType === "Pick Up"}
-                    onChange={(e) => setDeliveryType(e.target.value)}
-                  />
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <label
+                    className={`border rounded-xl px-4 py-2.5 cursor-pointer transition-all duration-300 ${
+                      deliveryType === "Dispatch Rider"
+                        ? "border-primary bg-primary/10"
+                        : "border-primary"
+                    }`}
+                  >
+                    <InputField
+                      type="radio"
+                      name="deliveryType"
+                      label="Dispatch Rider"
+                      value="Dispatch Rider"
+                      checked={deliveryType === "Dispatch Rider"}
+                      onChange={(e) => setDeliveryType(e.target.value)}
+                    />
+                  </label>
+
+                  <label
+                    className={`border rounded-xl px-4 py-2.5 cursor-pointer transition-all duration-300 ${
+                      deliveryType === "Pick Up"
+                        ? "border-primary bg-primary/10"
+                        : "border-primary"
+                    }`}
+                  >
+                    <InputField
+                      type="radio"
+                      name="deliveryType"
+                      label="Pick Up"
+                      value="Pick Up"
+                      checked={deliveryType === "Pick Up"}
+                      onChange={(e) => setDeliveryType(e.target.value)}
+                    />
+                  </label>
                 </div>
               </div>
 
               {deliveryType === "Dispatch Rider" && (
-                <div className="my-1.5">
-                  <p className="mb-1 text-secondary md:text-[16px]">Location</p>
+                <div className="mb-3">
+                  <p className="mb-1 text-secondary">Delivery Location</p>
 
                   <SelectSearch
                     value={location}
@@ -302,10 +317,7 @@ export const CartPage = () => {
               )}
 
               <div className="my-1.5">
-                <label
-                  htmlFor="location"
-                  className="mb-1 text-secondary md:text-[16px]"
-                >
+                <label htmlFor="location" className="mb-1 text-secondary">
                   Note (Optional)
                 </label>
                 <textarea
@@ -397,10 +409,10 @@ export const CartPage = () => {
           size="md"
         >
           <div className="space-y-5">
-            {/* Message */}
             <div className="text-center">
               <p className="text-gray-600 text-md text-center">
-                Please confirm this phone number before proceeding to checkout.
+                <span className="font-medium uppercase">{name}, </span>Please
+                confirm this phone number before proceeding to checkout.
                 <br />
                 <span className="text-sm text-red-500">
                   If the number is wrong, you can change it before proceeding.
